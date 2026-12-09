@@ -9,14 +9,15 @@ import os
 import sys
 
 # Setup: the password is written down in the most obvious spot in
-# the house. Snap: that spot is shared with everyone who walks into
-# the kitchen, which is the opposite of keeping a password secret.
-# The joke is the security plan defeating itself in one sentence.
-# Verified length: 130 characters, inside the gate's 1-140.
+# the house, on a sticky note under the router. Snap: the note
+# right next to it says "never share the password" — the rule and
+# its violation sit side by side, and the password is the thing
+# being shared. The joke is the household's security policy
+# arguing with itself in one glance.
+# Verified length: 117 characters, inside the gate's 1-140.
 JOKE = (
-    "The Wi-Fi password is on a sticky note under the router \u2014 "
-    "the fastest way to secure a network is to tell everyone in "
-    "your kitchen."
+    "The Wi-Fi password is on a sticky note under the router, "
+    "right next to the note that says 'never share the password.'"
 )
 
 LOWER = 1

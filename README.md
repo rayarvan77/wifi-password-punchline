@@ -11,19 +11,21 @@ to the top three. Entries close 10 December 2026, 10:25 WIB.
 
 ## The line
 
-> The Wi-Fi password is on a sticky note under the router — the fastest way to secure a network is to tell everyone in your kitchen.
+> The Wi-Fi password is on a sticky note under the router, right next to the note that says 'never share the password.'
 
 ## Why it should win
 
 - **The punchline turns on the password itself.** The network, the
   router and the login are the whole joke — not Wi-Fi in general.
-- **The setup promises a secret; the ending gives it away.** A
-  sticky note under the router sounds like a hiding place, until the
-  second half admits it is a broadcast to the entire kitchen.
-- **The turn is the contradiction.** "The fastest way to secure a
-  network is to tell everyone" — the security plan defeats itself
-  in the same breath it is stated.
-- **It is built to be retold.** One sentence, 130 characters, no
+- **The setup promises a secret; the ending shows the rule
+  breaking itself.** A sticky note under the router sounds like a
+  hiding place, until the note right next to it says "never share
+  the password" — the rule and its violation sit side by side.
+- **The turn is the contradiction in one glance.** Nothing is
+  explained and nothing is argued: two notes, one saying where the
+  secret is and one saying never to tell it, and the reader sees
+  both at once.
+- **It is built to be retold.** One sentence, 117 characters, no
   setup needed and no explanation of its own joke. A friend can
   repeat it in a group chat and it still lands.
 - **It uses the brief's own scenery.** The sticky note under the
@@ -46,7 +48,7 @@ cat /output/entry.txt
 
 Before writing, `main.py` refuses any line the sealed scorer
 would score 0: it must be UTF-8 text of 1 to 140 characters (this
-one: 130), not only whitespace, a single line, and it must name
+one: 117), not only whitespace, a single line, and it must name
 the Wi-Fi password. If a check fails, the program stops instead
 of writing a file that cannot win.
 
