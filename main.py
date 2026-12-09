@@ -1,46 +1,49 @@
-"""Wi-Fi Password Punchline Sprint — one-line joke entry.
+"""Wi-Fi Password Punchline Sprint entry.
 
-The program writes exactly one joke to /output/entry.txt and prints
-it, so the sealed scorer sees a single UTF-8 line of 1-140 chars.
-Only the Python standard library is used, and the output is fixed:
-the same joke comes out on every run, with no randomness, no file
-reads outside this script, and no network use.
+One fixed joke about a Wi-Fi password, written to /output/entry.txt.
+Python 3.13 standard library only. No randomness, no network, no
+reads outside this file: every run prints and writes the same line.
 """
 
-from pathlib import Path
+import os
+import sys
 
-# The joke, in full. Setup: a password hidden in the most obvious
-# place in the house. Turn: the hiding spot is so obvious that the
-# people it was hidden from — burglars, guests, and the owner — are
-# exactly the people who look there first, in that order.
+# Setup: the password is written down in the most obvious spot in
+# the house. Snap: that spot is shared with everyone who walks into
+# the kitchen, which is the opposite of keeping a password secret.
+# The joke is the security plan defeating itself in one sentence.
+# Verified length: 130 characters, inside the gate's 1-140.
 JOKE = (
-    "I hid our Wi-Fi password under the router \u2014 the one place "
-    "burglars, guests, and I will all look first, in that order."
+    "The Wi-Fi password is on a sticky note under the router \u2014 "
+    "the fastest way to secure a network is to tell everyone in "
+    "your kitchen."
 )
 
-# The sealed gate: 1 to 140 characters, UTF-8, not only whitespace,
-# and a single line (no newline inside the joke itself).
-MIN_CHARS = 1
-MAX_CHARS = 140
+LOWER = 1
+UPPER = 140
 
 
-def main() -> None:
-    text = JOKE.strip()
-    assert MIN_CHARS <= len(text) <= MAX_CHARS, (
-        f"joke is {len(text)} chars, gate needs {MIN_CHARS}-{MAX_CHARS}"
-    )
-    assert text.strip(), "joke must not be only whitespace"
-    assert "\n" not in text, "joke must be a single line"
-    assert "Wi-Fi" in text and "password" in text, (
-        "joke must turn on the Wi-Fi password itself"
-    )
+def check(text):
+    """Refuse to write a line the sealed gate would score 0."""
+    if not (LOWER <= len(text) <= UPPER):
+        raise SystemExit(
+            "joke is %d chars, gate needs %d-%d" % (len(text), LOWER, UPPER)
+        )
+    if not text.strip():
+        raise SystemExit("joke must not be only whitespace")
+    if "\n" in text or "\r" in text:
+        raise SystemExit("joke must be a single line")
+    if "Wi-Fi" not in text or "password" not in text:
+        raise SystemExit("joke must turn on the Wi-Fi password itself")
 
-    out_path = Path("/output/entry.txt")
-    out_path.parent.mkdir(parents=True, exist_ok=True)
-    # One trailing newline only: the file holds the joke plus its
-    # line ending, and nothing else for the scorer to trip over.
-    out_path.write_text(text + "\n", encoding="utf-8")
-    print(text)
+
+def main():
+    line = JOKE.strip()
+    check(line)
+    os.makedirs("/output", exist_ok=True)
+    with open("/output/entry.txt", "w", encoding="utf-8") as handle:
+        handle.write(line + "\n")
+    sys.stdout.write(line + "\n")
 
 
 if __name__ == "__main__":

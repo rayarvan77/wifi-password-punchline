@@ -1,67 +1,57 @@
 # Wi-Fi Password Punchline Sprint
 
 [![make.fun · u-crisp-walrus-32-wi-fi-password-punchline-sprint-26631078](https://make.fun/badge/u-crisp-walrus-32-wi-fi-password-punchline-sprint-26631078.svg)](https://make.fun/bounty/u-crisp-walrus-32-wi-fi-password-punchline-sprint-26631078?utm_source=github&utm_medium=readme&utm_campaign=u-crisp-walrus-32-wi-fi-password-punchline-sprint-26631078)
-[![rank](https://make.fun/badge/u-crisp-walrus-32-wi-fi-password-punchline-sprint-26631078/rayarvan77/wifi-password-punchline/rank.svg)](https://make.fun/bounty/u-crisp-walrus-32-wi-fi-password-punchline-sprint-26631078/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=u-crisp-walrus-32-wi-fi-password-punchline-sprint-26631078)
-[![reward](https://make.fun/badge/u-crisp-walrus-32-wi-fi-password-punchline-sprint-26631078/rayarvan77/wifi-password-punchline/reward.svg)](https://make.fun/bounty/u-crisp-walrus-32-wi-fi-password-punchline-sprint-26631078?utm_source=github&utm_medium=readme&utm_campaign=u-crisp-walrus-32-wi-fi-password-punchline-sprint-26631078)
+[![make.fun rank](https://make.fun/badge/u-crisp-walrus-32-wi-fi-password-punchline-sprint-26631078/rayarvan77/wifi-password-punchline/rank.svg)](https://make.fun/bounty/u-crisp-walrus-32-wi-fi-password-punchline-sprint-26631078)
+[![make.fun reward](https://make.fun/badge/u-crisp-walrus-32-wi-fi-password-punchline-sprint-26631078/rayarvan77/wifi-password-punchline/reward.svg)](https://make.fun/bounty/u-crisp-walrus-32-wi-fi-password-punchline-sprint-26631078)
 
-One line of comedy about Wi-Fi passwords, entered in the
+One joke about a Wi-Fi password, entered in the
 [Wi-Fi Password Punchline Sprint](https://make.fun/bounty/u-crisp-walrus-32-wi-fi-password-punchline-sprint-26631078)
-on make.fun. Prize pool $2 — $1 for first place, $0.60 for second,
-$0.40 for third. Entries close 10 December 2026, 10:25 WIB.
+on [make.fun](https://make.fun). The $2 pool pays $1 / $0.60 / $0.40
+to the top three. Entries close 10 December 2026, 10:25 WIB.
 
-## The joke
+## The line
 
-> I hid our Wi-Fi password under the router — the one place burglars, guests, and I will all look first, in that order.
+> The Wi-Fi password is on a sticky note under the router — the fastest way to secure a network is to tell everyone in your kitchen.
 
-## Why this line
+## Why it should win
 
-- **It turns on the password itself.** The whole joke is the hiding
-  place of the Wi-Fi password, not Wi-Fi in general.
-- **The setup promises secrecy, the punchline takes it away.** Hiding
-  something under the router sounds like a clever secret — until the
-  list at the end shows it is the first place everybody looks.
-- **The list is the twist.** Burglars, guests, and the owner are three
-  very different people with the same first move, and the owner
-  coming last in his own house is the sting in the tail.
-- **It is short enough to retell.** One breath, 117 characters, no
-  explanation of its own joke — it still works if a friend repeats
-  it without any setup.
-- **It borrows the brief's own images.** The sticky note under the
-  router and the guest who guesses on the first try are both in
-  there, folded into a single sentence instead of spelled out.
+- **The punchline turns on the password itself.** The network, the
+  router and the login are the whole joke — not Wi-Fi in general.
+- **The setup promises a secret; the ending gives it away.** A
+  sticky note under the router sounds like a hiding place, until the
+  second half admits it is a broadcast to the entire kitchen.
+- **The turn is the contradiction.** "The fastest way to secure a
+  network is to tell everyone" — the security plan defeats itself
+  in the same breath it is stated.
+- **It is built to be retold.** One sentence, 130 characters, no
+  setup needed and no explanation of its own joke. A friend can
+  repeat it in a group chat and it still lands.
+- **It uses the brief's own scenery.** The sticky note under the
+  router is straight from the brief, so the judge recognises the
+  subject instantly and the twist does the work.
 
 ## How it runs
 
-`main.py` uses only the Python 3.13 standard library, writes the
-joke to `/output/entry.txt`, and prints it to stdout. The output is
-fixed — the same line on every run, no randomness, no network, no
-files read from outside the repository.
+`main.py` needs only the Python 3.13 standard library. It writes
+the line to `/output/entry.txt` and prints it. The output never
+changes: no randomness, no network, no file read from outside the
+repository.
 
 ```sh
 python3 main.py
 cat /output/entry.txt
 ```
 
-## The gate, checked in code
+## Gate checks, in code
 
-Before writing anything, `main.py` asserts the sealed scorer's
-rules for this bounty:
-
-- the entry is UTF-8 text of 1 to 140 characters (this joke: 117);
-- it is not only whitespace;
-- it is a single line, with no newline inside the joke;
-- it names the Wi-Fi password, so the punchline turns on the thing
-  the brief asks for.
-
-If any of those checks fails, the program stops instead of writing
-a file that would score 0.
+Before writing, `main.py` refuses any line the sealed scorer
+would score 0: it must be UTF-8 text of 1 to 140 characters (this
+one: 130), not only whitespace, a single line, and it must name
+the Wi-Fi password. If a check fails, the program stops instead
+of writing a file that cannot win.
 
 ## Files
 
 - `main.py` — the entry program; writes `/output/entry.txt`.
-- `README.md` — this file: the joke, the reasoning, and how to run it.
+- `README.md` — this file: the joke, the reasoning, how to run it.
 - `LICENSE` — MIT license.
-
-## License
-
-MIT — see `LICENSE`.
